@@ -5,7 +5,9 @@ import {
   BarChartOutlined,
   UserOutlined,
   InboxOutlined,
-  FileDoneOutlined
+  FileDoneOutlined,
+  SettingOutlined,
+  LogoutOutlined
 } from '@ant-design/icons';
 import type { MenuProps } from 'antd';
 import { Breadcrumb, Layout, Menu, theme } from 'antd';
@@ -46,10 +48,30 @@ const App: React.FC = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <Layout style={{ minHeight: '100vh' }}>
-      <Sider>
-        <div className="demo-logo-vertical" />
-        <Menu theme="light" defaultSelectedKeys={['1']} mode="inline" items={items} />
+    <Layout style={{ minHeight: '100vh', maxWidth: '1440px', margin: '0 auto' }}>
+      <Sider theme="light" width={240}>
+        <div style={{ display: 'flex', flexDirection: 'column', height: '100%', padding: '16px 0' }}>
+          <div style={{ display: 'flex', alignItems: 'center', padding: '0 24px 24px' }}>
+            <img src={"src/assets/icons/Logo.svg"} />
+            <h1 style={{ color: '#1570EF', fontSize: '20px', paddingLeft: '12px' }}>Warey</h1>
+          </div>
+          <Menu
+            mode="inline"
+            defaultSelectedKeys={['1']}
+            style={{ flex: 1, borderRight: 0 }}
+            items={items}
+          />
+
+          <Menu
+            mode="inline"
+            selectable={false}
+            style={{ borderRight: 0 }}
+            items={[
+              { key: 'settings', icon: <SettingOutlined />, label: 'Settings' },
+              { key: 'logout', icon: <LogoutOutlined />, label: 'Log Out' },
+            ]}
+          />
+        </div>
       </Sider>
       <Layout>
         <Header style={{ padding: 0, background: colorBgContainer }} />
